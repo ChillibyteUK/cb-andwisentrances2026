@@ -1126,19 +1126,32 @@ body.has-hero main {
 			grid-template-columns: 2fr 3fr;
 		}
 
-		.dropdown-menu--mega:not(:has(.dropdown-mega__examples)) {
-			width: min(24rem, 100%);
+		.dropdown-menu--mega.is-open:not(:has(.dropdown-mega__examples)) {
+			grid-template-columns: 1fr;
 		}
-
-			.dropdown-menu--mega.is-open:not(:has(.dropdown-mega__examples)) {
-				grid-template-columns: 1fr;
-			}
 
 		.dropdown-menu--mega .dropdown-heading {
 			display: flex;
 			margin: 0 0 var(--space-3);
 			padding: 0;
 			font-size: var(--fs-h4);
+		}
+
+	/* Without the examples panel (no published case studies) a mega is only
+	   its list, and a 24rem card at the far end of the bar reads as belonging
+	   to nothing. So it drops from its own item instead. The item is centred
+	   in the bar, so half the bar's height below the item's middle is the
+	   bar's bottom edge, the line every other dropdown hangs from. */
+	.dropdown--mega:not(:has(.dropdown-mega__examples)) {
+		position: relative;
+	}
+
+		.dropdown--mega:not(:has(.dropdown-mega__examples)) .dropdown-menu--mega {
+			top: calc(50% + var(--nav-height) / 2);
+			right: auto;
+			left: 0;
+			width: 24rem;
+			max-width: calc(100vw - 2 * var(--container-padding));
 		}
 
 	.dropdown-mega__nav {
