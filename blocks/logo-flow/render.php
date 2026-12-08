@@ -85,13 +85,17 @@ $classes    = cbae_section_class( $attributes, 'cb-logo-flow' );
 				$logo_html = '';
 
 				if ( $row['image'] ) {
+					// The label is the alt text; with no label, leaving 'alt' out lets
+					// WordPress use the alt text set on the image in the media library.
 					$logo_html = wp_get_attachment_image(
 						$row['image'],
 						'medium',
 						false,
-						array(
-							'alt'     => $row['label'],
-							'loading' => 'lazy',
+						array_filter(
+							array(
+								'alt'     => $row['label'],
+								'loading' => 'lazy',
+							)
 						)
 					);
 				}
